@@ -203,12 +203,13 @@ final class NotificationDisplay {
     }
 
     static void count(TextView label, int count) {
-        String text = "• " + count + "个通知";
+        String description = Lang.t(count + "个通知", "알림 " + count + "개", count + (count == 1 ? " notification" : " notifications"));
+        String text = "• " + description;
         if (!text.contentEquals(label.getText())) {
             android.text.SpannableString ink=new android.text.SpannableString(text);
             ink.setSpan(new CountDot(label),0,2,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             label.setText(ink);
-            label.setContentDescription(count + "个通知");
+            label.setContentDescription(description);
         }
     }
 

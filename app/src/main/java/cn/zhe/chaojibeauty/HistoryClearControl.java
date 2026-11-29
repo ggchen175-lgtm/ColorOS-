@@ -48,7 +48,7 @@ final class HistoryClearControl extends Drawable {
 
     HistoryClearControl(ImageView view, NotificationGlass glass, Action action) {
         this.action = action;
-        scope = action == Action.HISTORY ? "通知中心" : "本组通知";
+        scope = action == Action.HISTORY ? Lang.t("通知中心", "알림 센터", "notification center") : Lang.t("本组通知", "이 그룹 알림", "this group");
         this.view = view;
         this.glass = glass;
         density = view.getResources().getDisplayMetrics().density;
@@ -60,10 +60,10 @@ final class HistoryClearControl extends Drawable {
         ink.setTextAlign(Paint.Align.CENTER);
         ink.setTextSize(11.5f * view.getResources().getDisplayMetrics().scaledDensity);
         collapsedWidth = Math.round(44 * density);
-        expandedWidth = collapsedWidth + Math.round(action != Action.HISTORY ? ink.measureText("更少内容") + 7*density : ink.measureText("清除"));
+        expandedWidth = collapsedWidth + Math.round(action != Action.HISTORY ? ink.measureText(Lang.t("更少内容", "간략히", "Show less")) + 7*density : ink.measureText(Lang.t("清除", "지우기", "Clear")));
         view.setImageDrawable(null);
         view.setPadding(0,0,0,0);
-        view.setContentDescription(action == Action.LESS ? "更少内容" : "清除" + scope);
+        view.setContentDescription(action == Action.LESS ? Lang.t("更少内容", "간략히", "Show less") : Lang.t("清除" + scope, scope + " 지우기", "Clear " + scope));
         view.setBackground(this);
         if (action == Action.HISTORY && view.getLayoutParams() instanceof android.widget.FrameLayout.LayoutParams) {
             android.widget.FrameLayout.LayoutParams layout = (android.widget.FrameLayout.LayoutParams)view.getLayoutParams();
@@ -113,8 +113,8 @@ final class HistoryClearControl extends Drawable {
         expanded = value;
         if (animator != null) animator.cancel();
         if (value && resizePair == null) setWidth(expandedWidth);
-        view.setContentDescription((value ? "确认清除" : "清除") + scope);
-        if (value) view.announceForAccessibility("再点清除，清除" + scope);
+        view.setContentDescription(value ? Lang.t("确认清除" + scope, scope + " 지우기 확인", "Confirm clear " + scope) : Lang.t("清除" + scope, scope + " 지우기", "Clear " + scope));
+        if (value) view.announceForAccessibility(Lang.t("再点清除，清除" + scope, "다시 누르면 " + scope + "을(를) 지웁니다", "Tap Clear again to clear " + scope));
         animator = ValueAnimator.ofFloat(progress, value ? 1f : 0f);
         animator.setDuration(250);
         animator.setInterpolator(new DecelerateInterpolator());
@@ -163,7 +163,7 @@ final class HistoryClearControl extends Drawable {
             canvas.drawPath(chevron, glyphPaint);
             if (fraction > .55f) {
                 ink.setAlpha(Math.round(255*(fraction-.55f)/.45f));
-                canvas.drawText("更少内容",shape.left + diameter/2 + 10*density + ink.measureText("更少内容")/2,
+                canvas.drawText(Lang.t("更少内容", "간략히", "Show less"),shape.left + diameter/2 + 10*density + ink.measureText(Lang.t("更少内容", "간략히", "Show less"))/2,
                         cy-(ink.ascent()+ink.descent())/2,ink);
             }
             return;
@@ -177,7 +177,7 @@ final class HistoryClearControl extends Drawable {
         }
         if (progress > 0) {
             ink.setAlpha(Math.round(255*progress));
-            canvas.drawText("清除",shape.centerX(),cy-(ink.ascent()+ink.descent())/2,ink);
+            canvas.drawText(Lang.t("清除", "지우기", "Clear"),shape.centerX(),cy-(ink.ascent()+ink.descent())/2,ink);
         }
     }
     @Override public void setAlpha(int alpha) {}

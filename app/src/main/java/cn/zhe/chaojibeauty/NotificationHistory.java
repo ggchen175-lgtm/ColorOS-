@@ -62,7 +62,7 @@ final class NotificationHistory implements ViewTreeObserver.OnPreDrawListener {
         replayAtBoundary(stack,false);
         callMethod(stack,"updateContentHeight");
         callMethod(stack,"requestChildrenUpdate$1");
-        row.announceForAccessibility("已展开通知");
+        row.announceForAccessibility(Lang.t("已展开通知", "알림 펼침", "Notification expanded"));
     }
 
     void resetExpandedHistoryGroups(){
@@ -111,9 +111,9 @@ final class NotificationHistory implements ViewTreeObserver.OnPreDrawListener {
     }
 
     String stackSource(View row){
-        if(!isCard(row))return "实时活动";
+        if(!isCard(row))return Lang.t("实时活动", "실시간 활동", "Live activity");
         Object entry=callMethod(row,"getEntry");
-        if(entry==null)return "通知";
+        if(entry==null)return Lang.t("通知", "알림", "Notification");
         String pkg=sbn(entry).getPackageName();
         String name=appNames.get(pkg);
         if(name==null){
@@ -302,7 +302,7 @@ final class NotificationHistory implements ViewTreeObserver.OnPreDrawListener {
             View header = (View)callMethod(headerController, "getView");
             sectionHeader = header;
             TextView label = headerLabel = (TextView)getObjectField(header, "mLabelView");
-            label.setText("通知中心");
+            label.setText(Lang.t("通知中心", "알림 센터", "Notification center"));
             label.setTextSize(20);
             label.setTextColor(glass.palette(label).panelInk);
             label.setShadowLayer(NotificationViewport.pixels(label,1.5f),0,

@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">ChaojiBeauty</string>
+    <string name="feature">상태 표시줄 아이콘 다시 그리기</string>
+    <string name="stack">vivo 스타일 알림 스택</string>
+    <string name="stack_summary">같은 그룹의 알림을 접으면 앞쪽 카드 한 장이 보이고 뒤로 최대 두 겹이 드러납니다. 펼치면 그룹 안의 알림을 볼 수 있습니다.</string>
+    <string name="summary">둥근 신호 막대, 호 모양 Wi-Fi, 숫자가 들어간 배터리로 통일합니다.</string>
+    <string name="fold_dock">Fold Dock 배경 강제 사용</string>
+    <string name="dock_summary">시스템 런처의 폴더블 독 배경을 사용합니다. 처음 사용할 때 LSPosed에서 “시스템 런처”를 선택하고 런처를 다시 시작하세요.</string>
+    <string name="dock_glass">리퀴드 글래스</string>
+    <string name="notification_glass">알림 리퀴드 글래스</string>
+    <string name="lock_center">풀다운 잠금 화면 알림 센터</string>
+    <string name="widget_material">잠금 화면 위젯 리퀴드 글래스</string>
+    <string name="widget_material_summary">잠금 화면 시계 아래 위젯의 기본 배경판에 실시간 굴절과 가장자리 하이라이트를 더합니다.</string>
+    <string name="lock_center_summary">분리 레이아웃에서 왼쪽 위에서 아래로 당기면 잠금 화면 스타일의 알림 센터가 열리고, 위로 밀면 원래 앱으로 바로 돌아갑니다.</string>
+    <string name="notification_glass_summary">알림 카드가 풀다운 배경을 실시간으로 굴절시키고 둥근 모서리를 따라 밝은 테두리를 표시합니다.</string>
+    <string name="dock_glass_summary">Dock 배경판을 가장자리 굴절과 하이라이트가 있는 실시간 글래스로 바꿉니다.</string>
+    <string name="scope_hint">처음 사용할 때 LSPosed에서 “ChaojiBeauty”를 활성화하고 “시스템 UI”를 선택한 뒤 시스템 UI를 다시 시작하세요. 이후에는 여기서 바로 켜고 끌 수 있습니다.</string>
+    <string name="folder_glass">홈 화면 폴더 글래스</string>
+    <string name="suggestion_glass">Breeno 추천 글래스</string>
+    <string name="pager_glass">Breeno 검색 및 홈 화면 페이지 표시 글래스</string>
+    <string name="assistant_glass">어시스턴트 화면 글래스</string>
+    <string name="assistant_slide">어시스턴트 화면 바로 밀기</string>
+    <string name="assistant_right">어시스턴트 화면을 홈 화면 맨 오른쪽에 배치</string>
+    <string name="clock_weights">시간 및 날짜 글꼴 굵기</string>
+    <string name="time_weight">시간 굵기</string>
+    <string name="date_weight">날짜 굵기</string>
+    <string name="date_sample">11월 21일 (토)</string>
+    <string-array name="clock_weight_names"><item>보통</item><item>중간</item><item>세미볼드</item><item>볼드</item></string-array>
+    <string name="display_style">알림 표시 방식</string>
+    <string name="display_style_current">알림 표시 방식 · %1$s</string>
+    <string-array name="display_styles"><item>개수</item><item>스택</item><item>목록</item></string-array>
+    <string name="recents_clear_glass">최근 앱 지우기 버튼 글래스</string>
+    <string name="control_glass">제어 센터 리퀴드 글래스</string>
+</resources>

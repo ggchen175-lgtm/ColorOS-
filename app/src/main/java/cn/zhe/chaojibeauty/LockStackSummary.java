@@ -146,7 +146,7 @@ final class LockStackSummary {
         previewTitle=second==null?"":history.stackPreviewTitle(second);
         previewTime=second==null?"":history.stackPreviewTime(second);
         previewIcon=second==null?null:history.stackPreviewIcon(second);
-        if(remaining>0)overflow="+"+remaining+"个，来自"+history.stackSource(front);
+        if(remaining>0)overflow=Lang.t("+"+remaining+"个，来自"+history.stackSource(front), "+"+remaining+"개 · "+history.stackSource(front), "+"+remaining+" more from "+history.stackSource(front));
     }
 
     private boolean eligible(View row){

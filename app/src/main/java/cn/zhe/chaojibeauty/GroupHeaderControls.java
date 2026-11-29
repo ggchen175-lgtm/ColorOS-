@@ -191,7 +191,7 @@ final class GroupHeaderControls {
             Map<Object,Long> current = new IdentityHashMap<>();
             for (Object e : eligible) current.put(e,((StatusBarNotification)callMethod(e,"getSbn")).getPostTime());
             if (prompt.isEmpty()) {
-                if (current.isEmpty()) { clear.announceForAccessibility("本组没有可清除的通知"); return; }
+                if (current.isEmpty()) { clear.announceForAccessibility(Lang.t("本组没有可清除的通知", "이 그룹에 지울 알림이 없습니다", "No notifications to clear in this group")); return; }
                 prompt.putAll(current);
                 clearFace.setExpanded(true);
                 postDelayed(expire,2000);
